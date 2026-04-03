@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern web-based Wumpus World game">
+    <title>Wumpus World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Wumpus World</h1>
+            <div class="controls-row">
+                <label for="grid-size">Grid Size: </label>
+                <select id="grid-size">
+                    <option value="4">4 x 4</option>
+                    <option value="5">5 x 5</option>
+                    <option value="8">8 x 8</option>
+                </select>
+                <button id="restart-btn" class="btn primary-btn">Restart Game</button>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <div class="sidebar left-sidebar">
+                <div class="glass-panel stats-panel">
+                    <h3>Stats</h3>
+                    <p>Arrows: <span id="arrow-count">1</span> 🏹</p>
+                    <p>Score: <span id="score">0</span></p>
+                </div>
+                <div class="glass-panel status-panel">
+                    <h3>Environment</h3>
+                    <ul id="environment-log">
+                        <li>Safe and quiet...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="board-container">
+                <div id="game-board" class="game-board"></div>
+            </div>
+
+            <div class="sidebar right-sidebar">
+                <div class="glass-panel action-panel">
+                    <h3>Actions</h3>
+                    <div class="d-pad">
+                        <div></div>
+                        <button class="btn d-btn" id="move-up">⬆️</button>
+                        <div></div>
+                        <button class="btn d-btn" id="move-left">⬅️</button>
+                        <div class="d-center"></div>
+                        <button class="btn d-btn" id="move-right">➡️</button>
+                        <div></div>
+                        <button class="btn d-btn" id="move-down">⬇️</button>
+                        <div></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn action-btn bg-red" id="shoot-btn">Shoot 🏹</button>
+                        <button class="btn action-btn bg-gold" id="grab-btn">Grab 🏆</button>
+                    </div>
+                </div>
+                 <div class="glass-panel messages-panel">
+                    <h3>Log</h3>
+                    <ul id="game-log">
+                        <li>Game Started!</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modals for Win/Loss -->
+        <div id="game-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2 id="modal-title">Game Over</h2>
+                <p id="modal-message">You have been eaten by the Wumpus!</p>
+                <button id="modal-restart" class="btn primary-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
